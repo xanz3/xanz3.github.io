@@ -1,0 +1,368 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Работы — Савелий Зяблов</title>
+<meta name="description" content="Портфолио разработчика C# / .NET: настольные приложения, автоматизация АСУ ТП, обработка документации, базы данных." />
+<meta name="theme-color" content="#0F7A43" />
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@400;500;600&display=swap" rel="stylesheet" />
+<style>
+  :root{
+    --paper:#FBFAF7;
+    --paper-blur:rgba(251,250,247,.86);
+    --ink:#17191C;
+    --muted:#6A6E76;
+    --body:#3B3E44;
+    --line:#E4E2DB;
+    --line-strong:#CFCCC2;
+    --accent:#0F7A43;
+    --sans:"IBM Plex Sans",system-ui,-apple-system,sans-serif;
+    --mono:"IBM Plex Mono",ui-monospace,monospace;
+    --wrap:820px;
+  }
+  html[data-theme="dark"]{
+    --paper:#101317;
+    --paper-blur:rgba(16,19,23,.86);
+    --ink:#ECEBE6;
+    --muted:#8A8F98;
+    --body:#C3C6CC;
+    --line:#262A30;
+    --line-strong:#363B43;
+    --accent:#35D07F;
+  }
+  *{box-sizing:border-box;}
+  html{scroll-behavior:smooth;}
+  body{
+    margin:0;
+    background:var(--paper);
+    color:var(--ink);
+    font-family:var(--sans);
+    font-size:17px;
+    line-height:1.55;
+    -webkit-font-smoothing:antialiased;
+    text-rendering:optimizeLegibility;
+    transition:background .3s ease,color .3s ease;
+  }
+  a{color:inherit;text-decoration:none;}
+  .wrap{max-width:var(--wrap);margin:0 auto;padding:0 24px;}
+
+  .mono{
+    font-family:var(--mono);
+    font-size:12px;
+    letter-spacing:.08em;
+    text-transform:uppercase;
+    color:var(--muted);
+  }
+
+  /* ---------- top bar ---------- */
+  .bar{
+    border-bottom:1px solid var(--line);
+    position:sticky;top:0;z-index:10;
+    background:var(--paper-blur);
+    backdrop-filter:saturate(1.1) blur(6px);
+  }
+  .bar .wrap{display:flex;align-items:center;justify-content:space-between;gap:16px;height:56px;}
+  .bar .name{font-family:var(--mono);font-size:13px;letter-spacing:.04em;}
+  .nav{display:flex;gap:18px;margin-right:auto;}
+  .nav a{font-family:var(--mono);font-size:12.5px;letter-spacing:.04em;color:var(--muted);border-bottom:1px solid transparent;padding-bottom:3px;transition:color .2s,border-color .2s;}
+  .nav a:hover,.nav a:focus-visible{color:var(--ink);}
+  .nav a.active{color:var(--ink);border-bottom-color:var(--accent);}
+  .bar a.link{font-family:var(--mono);font-size:13px;border-bottom:1px solid transparent;padding-bottom:2px;transition:border-color .2s,color .2s;}
+  .bar a.link:hover,.bar a.link:focus-visible{border-color:var(--accent);color:var(--accent);}
+  .toggle{
+    font-family:var(--mono);font-size:12px;letter-spacing:.03em;
+    background:none;border:1px solid var(--line-strong);color:var(--ink);
+    padding:6px 12px;border-radius:2px;cursor:pointer;
+    display:inline-flex;align-items:center;gap:7px;
+    transition:border-color .2s,color .2s;
+  }
+  .toggle:hover,.toggle:focus-visible{border-color:var(--accent);color:var(--accent);}
+  .toggle .glyph{width:9px;height:9px;border-radius:50%;border:1px solid currentColor;background:linear-gradient(90deg,currentColor 50%,transparent 50%);}
+
+  /* ---------- status dot ---------- */
+  .status{display:inline-flex;align-items:center;gap:8px;}
+  .dot{width:7px;height:7px;border-radius:50%;background:var(--accent);position:relative;}
+  .dot::after{content:"";position:absolute;inset:-4px;border-radius:50%;border:1px solid var(--accent);opacity:.4;animation:ping 2.4s ease-out infinite;}
+  @keyframes ping{0%{transform:scale(.6);opacity:.5;}100%{transform:scale(1.8);opacity:0;}}
+
+  /* ---------- hero ---------- */
+  .hero{padding:76px 0 64px;position:relative;}
+  .hero .card{position:relative;padding:8px 0;}
+  .tick{position:absolute;width:14px;height:14px;pointer-events:none;}
+  .tick::before,.tick::after{content:"";position:absolute;background:var(--line-strong);}
+  .tick::before{width:14px;height:1px;top:0;left:0;}
+  .tick::after{width:1px;height:14px;top:0;left:0;}
+  .tick.tl{top:-18px;left:-2px;}
+  .tick.tr{top:-18px;right:-2px;transform:rotate(90deg);}
+  .tick.bl{bottom:-18px;left:-2px;transform:rotate(270deg);}
+  .tick.br{bottom:-18px;right:-2px;transform:rotate(180deg);}
+
+  .hero h1{
+    font-weight:600;font-size:clamp(2.2rem,6vw,3.7rem);line-height:1.06;
+    letter-spacing:-.02em;margin:14px 0 22px;max-width:15ch;
+  }
+  .hero h1 em{font-style:normal;color:var(--accent);}
+  .hero .sub{font-family:var(--mono);font-size:13px;color:var(--muted);letter-spacing:.02em;max-width:60ch;}
+  .hero .sub b{color:var(--ink);font-weight:500;}
+  .hero .cta-row{margin-top:34px;display:flex;gap:14px;flex-wrap:wrap;align-items:center;}
+  .btn{
+    display:inline-flex;align-items:center;gap:9px;
+    font-family:var(--mono);font-size:13px;letter-spacing:.03em;
+    padding:12px 20px;border:1px solid var(--ink);border-radius:2px;cursor:pointer;
+    transition:background .18s,color .18s,border-color .18s;
+  }
+  .btn.primary{background:var(--ink);color:var(--paper);}
+  .btn.primary:hover,.btn.primary:focus-visible{background:var(--accent);border-color:var(--accent);color:#fff;}
+  .btn.ghost:hover,.btn.ghost:focus-visible{background:var(--ink);color:var(--paper);}
+
+  /* ---------- section ---------- */
+  section.block{padding:56px 0;border-top:1px solid var(--line);}
+  .head{display:flex;align-items:baseline;gap:14px;margin-bottom:34px;}
+  .head .idx{font-family:var(--mono);font-size:12px;color:var(--accent);letter-spacing:.06em;}
+  .head h2{font-weight:600;font-size:1.4rem;letter-spacing:-.01em;margin:0;}
+
+  /* ---------- services ---------- */
+  .svc{display:grid;grid-template-columns:150px 1fr;gap:28px;padding:26px 0;border-top:1px solid var(--line);}
+  .svc:first-of-type{border-top:1px solid var(--line-strong);}
+  .svc .tag{font-family:var(--mono);font-size:12px;color:var(--accent);letter-spacing:.04em;padding-top:4px;}
+  .svc h3{margin:0 0 8px;font-weight:600;font-size:1.16rem;letter-spacing:-.01em;}
+  .svc p{margin:0 0 12px;color:var(--body);}
+  .svc .ex{font-family:var(--mono);font-size:12.5px;color:var(--muted);line-height:1.7;}
+  .svc .ex span{color:var(--ink);}
+
+  /* ---------- process ---------- */
+  .steps{display:grid;grid-template-columns:repeat(3,1fr);gap:26px;}
+  .step .n{font-family:var(--mono);font-size:12px;color:var(--accent);letter-spacing:.06em;}
+  .step h4{margin:8px 0 6px;font-weight:600;font-size:1.02rem;}
+  .step p{margin:0;font-size:15px;color:var(--body);}
+
+  /* ---------- work ---------- */
+  .work a{display:grid;grid-template-columns:1fr auto;gap:16px;align-items:baseline;padding:16px 0;border-top:1px solid var(--line);transition:padding-left .2s;}
+  .work a:first-child{border-top:1px solid var(--line-strong);}
+  .work a:hover,.work a:focus-visible{padding-left:10px;}
+  .work .t{font-weight:600;}
+  .work .d{color:var(--muted);font-size:15px;}
+  .work .stack{font-family:var(--mono);font-size:11.5px;color:var(--accent);letter-spacing:.04em;white-space:nowrap;}
+
+  /* ---------- contact (always dark / black) ---------- */
+  .contact{
+    --paper:#141619;--ink:#F3F2EC;--muted:#9A9EA6;--body:#C6C9CF;
+    --line:#2A2E34;--line-strong:#3B4048;--accent:#35D07F;
+    background:var(--paper);color:var(--ink);
+  }
+  .contact h2{font-weight:600;font-size:clamp(1.6rem,4.5vw,2.4rem);letter-spacing:-.02em;margin:0 0 26px;max-width:18ch;}
+  .rows{border-top:1px solid var(--line-strong);}
+  .row{display:grid;grid-template-columns:150px 1fr;gap:20px;padding:16px 0;border-bottom:1px solid var(--line);align-items:baseline;}
+  .row .k{font-family:var(--mono);font-size:12px;color:var(--muted);letter-spacing:.06em;text-transform:uppercase;}
+  .row .v{font-size:17px;}
+  .row .v a{border-bottom:1px solid var(--line-strong);padding-bottom:2px;transition:border-color .2s,color .2s;}
+  .row .v a:hover,.row .v a:focus-visible{border-color:var(--accent);color:var(--accent);}
+
+  footer{padding:40px 0 60px;border-top:1px solid var(--line);}
+  footer .wrap{display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px;}
+  footer .mono{font-size:11.5px;}
+
+  /* ---------- reveal ---------- */
+  .reveal{opacity:0;transform:translateY(14px);transition:opacity .6s ease,transform .6s ease;}
+  .reveal.in{opacity:1;transform:none;}
+  :focus-visible{outline:2px solid var(--accent);outline-offset:3px;border-radius:1px;}
+
+  @media (max-width:640px){
+    body{font-size:16px;}
+    .svc{grid-template-columns:1fr;gap:10px;}
+    .svc .tag{padding-top:0;}
+    .steps{grid-template-columns:1fr;gap:22px;}
+    .work a{grid-template-columns:1fr;gap:4px;}
+    .work .stack{white-space:normal;}
+    .row{grid-template-columns:1fr;gap:4px;}
+    .bar a.link{display:none;}
+  }
+  @media (prefers-reduced-motion:reduce){
+    *{animation:none!important;transition:none!important;}
+    html{scroll-behavior:auto;}
+    .reveal{opacity:1;transform:none;}
+  }
+
+  /* ---------- portfolio project cards ---------- */
+  .proj{display:grid;grid-template-columns:150px 1fr;gap:28px;padding:26px 0;border-top:1px solid var(--line);}
+  .proj:first-child{border-top:1px solid var(--line-strong);}
+  .proj .ptag{font-family:var(--mono);font-size:12px;color:var(--accent);letter-spacing:.04em;padding-top:4px;}
+  .proj h3{margin:0 0 8px;font-weight:600;font-size:1.16rem;letter-spacing:-.01em;}
+  .proj p{margin:0 0 12px;color:var(--body);}
+  .proj .pstack{font-family:var(--mono);font-size:12px;color:var(--muted);letter-spacing:.03em;}
+  .hero h1{max-width:none;}
+  @media (max-width:640px){.proj{grid-template-columns:1fr;gap:10px;}.proj .ptag{padding-top:0;}}
+</style>
+</head>
+<body>
+
+  <div class="bar">
+    <div class="wrap">
+      <span class="name">СЗ / dev</span>
+      <nav class="nav"><a href="index.html">Услуги</a><a href="works.html" class="active">Работы</a></nav>
+      <button class="toggle" id="themeToggle" aria-label="Переключить тему"><span class="glyph"></span><span id="themeLabel">Тёмная</span></button>
+      <a class="link" href="index.html#contact">Связаться →</a>
+    </div>
+  </div>
+
+  <header class="hero">
+    <div class="wrap">
+      <div class="card reveal in">
+        <span class="tick tl"></span><span class="tick tr"></span>
+        <span class="tick bl"></span><span class="tick br"></span>
+        <div class="status mono"><span class="dot"></span>Портфолио · C# / .NET</div>
+        <h1>Работы</h1>
+        <p class="sub">
+          Реальные проекты: настольные инструменты, автоматизация производства, обработка документации и базы данных.<br>
+          Классический .csproj · C# 7.3 · минимум зависимостей.
+        </p>
+      </div>
+    </div>
+  </header>
+
+  <section class="block">
+    <div class="wrap">
+      <div class="head reveal"><span class="idx">01</span><h2>Настольные приложения</h2></div>
+      <div class="proj-list">
+
+        <article class="proj reveal">
+          <div class="ptag">[ winforms ]</div>
+          <div>
+            <h3>Wonderware Historian Viewer</h3>
+            <p>Просмотр и анализ архивов SCADA напрямую из DBF: свой бинарный ридер dBASE III без сторонних библиотек, загрузка за несколько суток, анализ смен и простоев, курсоры сравнения A–B, режимы оси Y, тёмная HMI-тема.</p>
+            <div class="pstack">C# · .NET Framework 4.7.2 · WinForms · без NuGet</div>
+          </div>
+        </article>
+
+        <article class="proj reveal">
+          <div class="ptag">[ winforms ]</div>
+          <div>
+            <h3>АвтоСервис</h3>
+            <p>Учётная система автосервиса: заказы, клиенты, автомобили, расчёт стоимости через триггеры БД, печать договоров, счетов и документов на авто (HTML-рендер). Дипломный проект, миграция с MySQL на SQLite.</p>
+            <div class="pstack">C# · WinForms · SQLite</div>
+          </div>
+        </article>
+
+        <article class="proj reveal">
+          <div class="ptag">[ winforms ]</div>
+          <div>
+            <h3>GTA 5 RP · Кодекс</h3>
+            <p>Офлайн-справочник с деревом разделов (TreeView), хранением в JSON, входом администратора по SHA-256 и импортом статей по регулярным выражениям. Установщик на Inno Setup.</p>
+            <div class="pstack">C# · WinForms · JSON</div>
+          </div>
+        </article>
+
+      </div>
+    </div>
+  </section>
+
+  <section class="block">
+    <div class="wrap">
+      <div class="head reveal"><span class="idx">02</span><h2>АСУ ТП и автоматизация</h2></div>
+      <div class="proj-list">
+
+        <article class="proj reveal">
+          <div class="ptag">[ scada ]</div>
+          <div>
+            <h3>ALLLAN</h3>
+            <p>Браузер тегов ПЛК Allen-Bradley по EtherNet/IP через libplctag: чтение и запись значений с авторизацией по SHA-256, визуальные лампы-индикаторы, график трендов, тёмная HMI-тема, хранение настроек в settings.ini.</p>
+            <div class="pstack">C# · libplctag · EtherNet/IP</div>
+          </div>
+        </article>
+
+        <article class="proj reveal">
+          <div class="ptag">[ monitoring ]</div>
+          <div>
+            <h3>Мониторинг брикетной линии</h3>
+            <p>Приложение контроля производства для двух прессов: стековые графики по сменам, селектор смены, автообновление по таймеру, backend на SQL Server.</p>
+            <div class="pstack">VB.NET · SQL Server · DataVisualization</div>
+          </div>
+        </article>
+
+      </div>
+    </div>
+  </section>
+
+  <section class="block">
+    <div class="wrap">
+      <div class="head reveal"><span class="idx">03</span><h2>Обработка документации</h2></div>
+      <div class="proj-list">
+
+        <article class="proj reveal">
+          <div class="ptag">[ docs ]</div>
+          <div>
+            <h3>ChinesePdfTranslator / WordTranslator</h3>
+            <p>Инструменты перевода промышленной документации с китайского и английского на русский. Извлечение текста через poppler/pdftotext, OCR на Tesseract, резервный перевод через бесплатный эндпоинт. Без сторонних NuGet-зависимостей.</p>
+            <div class="pstack">C# · poppler · Tesseract</div>
+          </div>
+        </article>
+
+        <article class="proj reveal">
+          <div class="ptag">[ docs ]</div>
+          <div>
+            <h3>ChineseRenamer</h3>
+            <p>Пакетное переименование папок и файлов китайской техдокументации: гибридный офлайн-словарь с резервным переводом и собственный парсер JSON без внешних зависимостей.</p>
+            <div class="pstack">C# · WinForms · JSON</div>
+          </div>
+        </article>
+
+      </div>
+    </div>
+  </section>
+
+  <section class="block contact" id="contact">
+    <div class="wrap reveal">
+      <h2>Нужен такой инструмент? Напиши.</h2>
+      <div class="rows">
+        <div class="row">
+          <div class="k">Почта</div>
+          <div class="v"><a href="mailto:zyablov.sava@yandex.ru">zyablov.sava@yandex.ru</a></div>
+        </div>
+        <div class="row">
+          <div class="k">Телефон</div>
+          <div class="v"><a href="tel:+79827504419">+7 982 750-44-19</a></div>
+        </div>
+        <div class="row">
+          <div class="k">VK</div>
+          <div class="v"><a href="https://vk.com/sava200513" target="_blank" rel="noopener">vk.com/sava200513</a></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <footer>
+    <div class="wrap">
+      <span class="mono">© 2026 Савелий Зяблов</span>
+      <span class="mono"><a href="index.html">← На главную</a></span>
+    </div>
+  </footer>
+
+<script>
+  (function(){
+    var root=document.documentElement;
+    var label=document.getElementById('themeLabel');
+    function stored(){try{return localStorage.getItem('theme');}catch(e){return null;}}
+    function save(v){try{localStorage.setItem('theme',v);}catch(e){}}
+    function apply(t){
+      root.setAttribute('data-theme',t);
+      if(label) label.textContent = t==='dark' ? 'Светлая' : 'Тёмная';
+    }
+    var init=stored();
+    if(!init){ init = window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark':'light'; }
+    apply(init);
+    var btn=document.getElementById('themeToggle');
+    if(btn){ btn.addEventListener('click',function(){
+      var next = root.getAttribute('data-theme')==='dark' ? 'light':'dark';
+      apply(next); save(next);
+    }); }
+  })();
+  var io=new IntersectionObserver(function(entries){
+    entries.forEach(function(e){ if(e.isIntersecting){ e.target.classList.add('in'); io.unobserve(e.target); } });
+  },{threshold:.12});
+  document.querySelectorAll('.reveal').forEach(function(el){io.observe(el);});
+</script>
+</body>
+</html>
